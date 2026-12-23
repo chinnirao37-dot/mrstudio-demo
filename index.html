@@ -293,6 +293,128 @@
     <a class="nav-item" href="#products"><span>&#128269;</span><span>Search</span></a>
     <a class="nav-item" href="https://wa.me/919398526947" target="_blank"><span>&#128100;</span><span>WhatsApp</span></a>
   </nav>
+<script>
+(() => {
+  const WA_NUMBER = "919000000000"; // Pallavi / client 10-digit number (91 tho)
+  const cart = [];
+  const wishlist = [];
 
+  const openWa = (msg) => {
+    window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+  };
+
+  // Bottom sheet UI
+  const style = document.createElement("style");
+  style.textContent = `
+    #mrBackdrop{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;z-index:99998}
+    #mrBackdrop.open{display:block}
+    #mrSheet{position:fixed;left:0;right:0;bottom:0;background:#fff;border-radius:16px 16px 0 0;padding:18px;max-height:72vh;overflow:auto;display:none;z-index:99999;font-family:system-ui,sans-serif}
+    #mrSheet.open{display:block}
+    #mrSheet button{padding:10px 12px;border-radius:8px;border:0;cursor:pointer}
+  `;
+  document.head.appendChild(style);
+
+  const backdrop = document.createElement("div");
+  backdrop.id = "mrBackdrop";
+  const sheet = document.createElement("div");
+  sheet.id = "mrSheet";
+  document.body.append(backdrop, sheet);
+
+  const closeSheet = () => {
+    backdrop.classList.remove("open");
+    sheet.classList.remove("open");
+  };
+  backdrop.addEventListener("click", closeSheet);
+
+  const showSheet = (html) => {
+    sheet.innerHTML = html + `<div style="margin-top:12px"><button id="mrClose" style="width:100%;background:#111;color:#fff">Close</button></div>`;
+    backdrop.classList.add("open");
+    sheet.classList.add("open");
+    document.getElementById("mrClose")?.addEventListener("click", closeSheet);
+  };
+
+  const renderList = (title, items) => {
+    if (!items.length) return showSheet(`<h3>${title}</h3><p>Empty ga undi.</p>`);
+    const list = items.map((x, i) => `<div style="padding:8px 0;border-bottom:1px solid #eee">${i + 1}. ${x}</div>`).join("");
+    showSheet(`
+      <h3>${title} (${items.length})</h3>${list}
+      <button id="mrWaOrder" style="margin-top:12px;width:100%;background:#16a34a;color:#fff;font-weight:600">Order on WhatsApp</button>
+    `);
+    document.getElementById("mrWaOrder")?.addEventListener("click", () => {
+      openWa(`Hi, I want to order:\n- ${items.join("\n- ")}`);
+    });
+  };
+
+  // Add subtle Cart & Save buttons inside each .prod-card
+  document.querySelectorAll(".prod-card").forEach((card) => {
+    const info = card.querySelector(".prod-info");
+    const title = card.querySelector(".prod-title")?.textContent?.trim() || "Boutique Item";
+    const price = card.querySelector(".prod-price")?.textContent?.trim() || "";
+    const label = `${title}${price ? " - " + price : ""}`;
+    if (!info || info.querySelector(".mr-actions")) return;
+
+    const bar = document.createElement("div");
+    bar.className = "mr-actions";
+    bar.style.cssText = "display:flex;gap:8px;margin-top:8px";
+    bar.innerHTML = `
+      <button type="button" class="mr-add-cart" style="flex:1;background:#111;color:#fff;font-size:12px;padding:7px;border-radius:6px;border:0">+ Cart</button>
+      <button type="button" class="mr-add-wish" style="background:#f3f4f6;color:#111;font-size:12px;padding:7px 10px;border-radius:6px;border:1px solid #ddd">♡</button>
+    `;
+    info.appendChild(bar);
+
+    bar.querySelector(".mr-add-cart")?.addEventListener("click", () => {
+      cart.push(label);
+      renderList("Cart", cart);
+    });
+    bar.querySelector(".mr-add-wish")?.addEventListener("click", () => {
+      wishlist.push(label);
+      renderList("Wishlist", wishlist);
+    });
+  });
+
+  // Wire .bottom-nav items (Shop, Cart, Wishlist, Search, WhatsApp)
+  const navItems = Array.from(document.querySelectorAll(".bottom-nav .nav-item"));
+  if (navItems[1]) { // Cart
+    navItems[1].addEventListener("click", (e) => { e.preventDefault(); renderList("Cart", cart); });
+  }
+  if (navItems[2]) { // Wishlist
+    navItems[2].addEventListener("click", (e) => { e.preventDefault(); renderList("Wishlist", wishlist); });
+  }
+  if (navItems[3]) { // Search
+    navItems[3].addEventListener("click", (e) => {
+      e.preventDefault();
+      showSheet(`
+        <h3>Search Products</h3>
+        <input id="mrSearch" type="search" placeholder="Kalamkari, Festive..." style="width:100%;padding:10px;border:1px solid #ccc;border-radius:8px">
+      `);
+      const inp = document.getElementById("mrSearch");
+      inp?.focus();
+      inp?.addEventListener("input", () => {
+        const q = inp.value.trim().toLowerCase();
+        document.querySelectorAll(".prod-card").forEach((c) => {
+          c.style.display = !q || c.textContent.toLowerCase().includes(q) ? "" : "none";
+        });
+      });
+    });
+  }
+
+  // Wire .order-btn & .wa-fab to WA_NUMBER
+  document.addEventListener("click", (e) => {
+    const orderBtn = e.target.closest(".order-btn");
+    if (orderBtn) {
+      e.preventDefault();
+      const card = orderBtn.closest(".prod-card");
+      const title = card?.querySelector(".prod-title")?.textContent?.trim() || "Item";
+      const price = card?.querySelector(".prod-price")?.textContent?.trim() || "";
+      openWa(`Hi, I want to order: ${title} (${price})`);
+    }
+    const fab = e.target.closest(".wa-fab");
+    if (fab) {
+      e.preventDefault();
+      openWa("Hi, I would like to order from your boutique catalog.");
+    }
+  });
+})();
+      </script>
 </body>
 </html>

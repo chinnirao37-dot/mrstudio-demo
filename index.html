@@ -415,6 +415,43 @@
     }
   });
 })();
-      </script>
+  <script>
+(() => {
+  const openMenu = () => {
+    let d = document.getElementById("mrQuickMenu");
+    if (!d) {
+      d = document.createElement("div");
+      d.id = "mrQuickMenu";
+      d.style.cssText = "position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:999999;display:flex;";
+      d.innerHTML = `
+        <div style="width:76%;max-width:300px;background:#fff;height:100%;padding:20px;display:flex;flex-direction:column;gap:12px;font-family:system-ui,sans-serif;">
+          <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee;padding-bottom:10px;">
+            <strong>MR BOUTIQUE</strong>
+            <button id="mrMenuX" type="button" style="border:none;background:none;font-size:22px;">✕</button>
+          </div>
+          <a href="#top" style="padding:10px;border:1px solid #eee;border-radius:8px;text-decoration:none;color:#111;">Home</a>
+          <a href="#products" style="padding:10px;border:1px solid #eee;border-radius:8px;text-decoration:none;color:#111;">Featured Collection</a>
+          <button id="mrMenuCart" type="button" style="padding:10px;border:1px solid #eee;border-radius:8px;background:#fafafa;text-align:left;">Cart</button>
+          <button id="mrMenuWa" type="button" style="padding:10px;border:none;border-radius:8px;background:#16a34a;color:#fff;font-weight:700;text-align:left;">Order on WhatsApp</button>
+        </div>`;
+      document.body.appendChild(d);
+      d.addEventListener("click", (ev) => {
+        if (ev.target === d || ev.target.id === "mrMenuX") d.style.display = "none";
+        if (ev.target.id === "mrMenuCart") { d.style.display = "none"; document.querySelector(".bottom-nav .nav-item:nth-child(2)")?.click(); }
+        if (ev.target.id === "mrMenuWa") { d.style.display = "none"; document.querySelector(".wa-fab")?.click(); }
+      });
+    }
+    d.style.display = "flex";
+  };
+
+  document.addEventListener("click", (e) => {
+    const hit = e.target.closest("#menuBtn, .menu-btn, .hamburger, [aria-label='Menu'], header button:first-child, header .icon-btn:first-child");
+    if (!hit) return;
+    e.preventDefault();
+    e.stopPropagation();
+    openMenu();
+  }, true);
+})();
+</script>    </script>
 </body>
 </html>

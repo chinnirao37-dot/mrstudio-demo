@@ -5,271 +5,223 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MR Boutique — Ethnic Wear & Designer Studio</title>
   <style>
-    :root {
-      --primary: #8b0029;
-      --bg: #ffffff;
-      --text: #1f2937;
-      --muted: #6b7280;
-      --border: #ececec;
-      --wa: #16a34a;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: system-ui, -apple-system, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      padding-bottom: 84px;
-      line-height: 1.4;
-    }
-    a { text-decoration: none; color: inherit; }
-    button { font-family: inherit; cursor: pointer; touch-action: manipulation; }
+    :root { --p:#8b0029; --wa:#16a34a; --b:#ececec; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    html { scroll-behavior:smooth; }
+    body { font-family:system-ui,-apple-system,sans-serif; background:#fff; color:#1f2937; padding-bottom:84px; line-height:1.4; }
+    a { text-decoration:none; color:inherit; }
+    button { font-family:inherit; cursor:pointer; touch-action:manipulation; }
+    .ann { background:var(--p); color:#fff; text-align:center; font-size:12px; font-weight:600; padding:8px; }
+    header { position:sticky; top:0; z-index:200; background:#fff; border-bottom:1px solid var(--b); display:flex; align-items:center; justify-content:space-between; padding:10px 12px; }
+    .hl,.hr { display:flex; align-items:center; gap:6px; }
+    .ib { position:relative; background:#fff; border:1px solid #e5e7eb; border-radius:8px; width:38px; height:38px; font-size:19px; display:inline-flex; align-items:center; justify-content:center; }
+    .bg { position:absolute; top:-4px; right:-4px; background:#dc2626; color:#fff; font-size:10px; font-weight:700; min-width:17px; height:17px; border-radius:99px; display:inline-flex; align-items:center; justify-content:center; padding:0 4px; }
+    .br { font-weight:800; font-size:17px; color:#d6006b; }
+    .cats { display:flex; gap:12px; overflow-x:auto; padding:14px 12px; scrollbar-width:none; }
+    .cats::-webkit-scrollbar { display:none; }
+    .cat { flex:0 0 auto; width:76px; text-align:center; background:none; border:none; }
+    .cat img { width:66px; height:66px; border-radius:50%; object-fit:cover; border:2px solid #e5a3b8; padding:2px; background:#fff; }
+    .cat span { display:block; font-size:11px; margin-top:5px; font-weight:600; color:#374151; }
+    .hero { background:linear-gradient(180deg,#fce7ef 0%,#f9d8e4 100%); text-align:center; padding:26px 16px; margin:0 12px 14px; border-radius:14px; }
+    .hero h1 { font-size:24px; color:#5a1829; margin-bottom:6px; }
+    .hero p { font-size:13px; color:#5b454c; margin-bottom:14px; }
+    .bp { background:var(--p); color:#fff; border:none; padding:11px 24px; border-radius:8px; font-size:13px; font-weight:700; }
+    .hp { display:flex; justify-content:center; gap:12px; margin-top:14px; font-size:12px; color:#5a1829; font-weight:600; flex-wrap:wrap; }
+    .trust { display:grid; grid-template-columns:1fr 1fr; gap:10px; padding:10px 14px; border-top:1px solid var(--b); border-bottom:1px solid var(--b); background:#fafafa; font-size:12px; }
+    .trust strong { display:block; font-size:11px; color:#111; }
+    .trust span { color:#6b7280; font-size:11px; }
+    .sec { padding:18px 12px; }
+    .sec h2 { text-align:center; font-size:18px; color:#5a1829; margin-bottom:14px; }
+    .grid { display:grid; grid-template-columns:repeat(2,1fr); gap:12px; }
+    .card { border:1px solid var(--b); border-radius:12px; overflow:hidden; background:#fff; display:flex; flex-direction:column; }
+    .card img { width:100%; height:180px; object-fit:cover; background:#f3f4f6; }
+    .info { padding:10px; display:flex; flex-direction:column; gap:6px; flex:1; }
+    .title { font-size:13px; font-weight:600; color:#111; }
+    .price { font-size:14px; font-weight:700; color:var(--p); }
+    .act { display:flex; gap:6px; margin-top:auto; }
+    .bc { flex:1; background:#111827; color:#fff; border:none; padding:8px; border-radius:6px; font-size:11px; font-weight:600; }
+    .bw { background:#f3f4f6; border:1px solid #d1d5db; padding:8px 10px; border-radius:6px; font-size:12px; }
+    .bw.on { background:#ffe4e6; border-color:#f43f5e; color:#e11d48; }
+    .ob { display:block; text-align:center; background:var(--wa); color:#fff; border:none; padding:8px; border-radius:6px; font-size:12px; font-weight:700; }
+    .fab { position:fixed; right:14px; bottom:74px; width:52px; height:52px; border-radius:50%; background:var(--wa); color:#fff; border:none; font-size:24px; z-index:220; box-shadow:0 4px 14px rgba(22,163,74,.45); }
+    .nav { position:fixed; left:0; right:0; bottom:0; background:#fff; border-top:1px solid var(--b); display:grid; grid-template-columns:repeat(5,1fr); padding:8px 4px; z-index:220; }
+    .ni { background:none; border:none; display:flex; flex-direction:column; align-items:center; gap:2px; font-size:11px; color:#374151; }
+    .bd { position:fixed; inset:0; background:rgba(0,0,0,.55); display:none; z-index:400; }
+    .bd.on { display:block; }
+    .drw { position:fixed; top:0; left:0; bottom:0; width:80%; max-width:310px; background:#fff; z-index:500; transform:translateX(-105%); transition:transform .22s ease; padding:18px 16px; display:flex; flex-direction:column; gap:10px; overflow-y:auto; }
+    .drw.on { transform:translateX(0); }
+    .drw button,.drw a { text-align:left; padding:12px; border-radius:8px; border:1px solid var(--b); background:#fafafa; font-size:14px; font-weight:600; }
+    .sh { position:fixed; left:0; right:0; bottom:0; background:#fff; border-radius:16px 16px 0 0; padding:18px 16px 24px; max-height:76vh; overflow-y:auto; z-index:500; display:none; box-shadow:0 -8px 28px rgba(0,0,0,.22); }
+    .sh.on { display:block; }
+    .row { display:flex; justify-content:space-between; align-items:center; padding:10px 0; border-bottom:1px solid var(--b); font-size:13px; gap:8px; }
+    .inp { width:100%; padding:11px 12px; border:1px solid #d1d5db; border-radius:8px; font-size:14px; margin-bottom:10px; }
+  </style>
+</head>
+<body id="top">
+  <div class="ann">FREE SHIPPING ON ORDERS ABOVE ₹999</div>
+  <header>
+    <div class="hl">
+      <button type="button" class="ib" id="menuBtn" aria-label="Menu">☰</button>
+      <button type="button" class="ib" id="sHdr" aria-label="Search">🔍</button>
+    </div>
+    <div class="br">MR BOUTIQUE</div>
+    <div class="hr">
+      <button type="button" class="ib" id="wHdr" aria-label="Wishlist">♡<span class="bg" id="wc">0</span></button>
+      <button type="button" class="ib" id="cHdr" aria-label="Cart">🛒<span class="bg" id="cc">0</span></button>
+    </div>
+  </header>
 
-    .announce {
-      background: var(--primary);
-      color: #fff;
-      text-align: center;
-      font-size: 12px;
-      font-weight: 600;
-      padding: 8px 10px;
-    }
+  <div class="cats">
+    <button type="button" class="cat" data-cat="all"><img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=200" alt="All" /><span>All Items</span></button>
+    <button type="button" class="cat" data-cat="kurti"><img src="https://images.unsplash.com/photo-1583391733956-6c78276477e2?w=200" alt="Kurtis" /><span>Straight Kurtis</span></button>
+    <button type="button" class="cat" data-cat="frock"><img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=200" alt="Frocks" /><span>Kalamkari Frocks</span></button>
+    <button type="button" class="cat" data-cat="festive"><img src="https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?w=200" alt="Festive" /><span>Festive Sets</span></button>
+    <button type="button" class="cat" data-cat="combo"><img src="https://images.unsplash.com/photo-1583391733956-6c78276477e2?w=200" alt="Combos" /><span>Combos</span></button>
+  </div>
 
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 200;
-      background: #fff;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 10px 12px;
-    }
-    .header-left, .header-right { display: flex; align-items: center; gap: 6px; }
-    .icon-btn {
-      position: relative;
-      background: #fff;
-      border: 1px solid #e5e7eb;
-      border-radius: 8px;
-      width: 38px;
-      height: 38px;
-      font-size: 19px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .badge {
-      position: absolute;
-      top: -4px;
-      right: -4px;
-      background: #dc2626;
-      color: #fff;
-      font-size: 10px;
-      font-weight: 700;
-      min-width: 17px;
-      height: 17px;
-      border-radius: 99px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0 4px;
-    }
-    .brand {
-      font-weight: 800;
-      font-size: 17px;
-      color: #d6006b;
-      letter-spacing: 0.6px;
-    }
+  <section class="hero">
+    <h1>YOUR BOUTIQUE</h1>
+    <p>Fill Your Closet with Comfort & Elegance</p>
+    <button type="button" class="bp" id="shopBtn">SHOP NOW</button>
+    <div class="hp"><span>✔ Quality</span><span>✔ Trust</span><span>🚚 Fast Delivery</span></div>
+  </section>
 
-    .cats {
-      display: flex;
-      gap: 12px;
-      overflow-x: auto;
-      padding: 14px 12px;
-      scrollbar-width: none;
-    }
-    .cats::-webkit-scrollbar { display: none; }
-    .cat {
-      flex: 0 0 auto;
-      width: 76px;
-      text-align: center;
-      background: none;
-      border: none;
-    }
-    .cat img {
-      width: 66px;
-      height: 66px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 2px solid #e5a3b8;
-      padding: 2px;
-      background: #fff;
-    }
-    .cat span {
-      display: block;
-      font-size: 11px;
-      margin-top: 5px;
-      font-weight: 600;
-      color: #374151;
-    }
+  <div class="trust">
+    <div><strong>🚚 FREE SHIPPING</strong><span>On Orders Above ₹999</span></div>
+    <div><strong>🛡️ SECURE PAYMENT</strong><span>100% Safe Checkout</span></div>
+  </div>
 
-    .hero {
-      background: linear-gradient(180deg, #fce7ef 0%, #f9d8e4 100%);
-      text-align: center;
-      padding: 26px 16px;
-      margin: 0 12px 14px;
-      border-radius: 14px;
-    }
-    .hero h1 { font-size: 24px; color: #5a1829; margin-bottom: 6px; }
-    .hero p { font-size: 13px; color: #5b454c; margin-bottom: 14px; }
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
-      border: none;
-      padding: 11px 24px;
-      border-radius: 8px;
-      font-size: 13px;
-      font-weight: 700;
-    }
-    .hero-perks {
-      display: flex;
-      justify-content: center;
-      gap: 12px;
-      margin-top: 14px;
-      font-size: 12px;
-      color: #5a1829;
-      font-weight: 600;
-      flex-wrap: wrap;
-    }
+  <section class="sec" id="products">
+    <h2>Featured Collection</h2>
+    <div class="grid" id="grid"></div>
+  </section>
 
-    .trust {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      padding: 10px 14px;
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-      background: #fafafa;
-      font-size: 12px;
-    }
-    .trust strong { display: block; font-size: 11px; color: #111; }
-    .trust span { color: var(--muted); font-size: 11px; }
+  <button type="button" class="fab" id="fab" aria-label="WhatsApp">💬</button>
 
-    .section { padding: 18px 12px; }
-    .section h2 {
-      text-align: center;
-      font-size: 18px;
-      color: #5a1829;
-      margin-bottom: 14px;
-    }
-    .prod-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-    }
-    .prod-card {
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      overflow: hidden;
-      background: #fff;
-      display: flex;
-      flex-direction: column;
-    }
-    .prod-card img { width: 100%; height: 180px; object-fit: cover; background: #f3f4f6; }
-    .prod-info { padding: 10px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
-    .prod-title { font-size: 13px; font-weight: 600; color: #111; }
-    .prod-price { font-size: 14px; font-weight: 700; color: var(--primary); }
-    .card-actions { display: flex; gap: 6px; margin-top: auto; }
-    .btn-cart {
-      flex: 1;
-      background: #111827;
-      color: #fff;
-      border: none;
-      padding: 8px;
-      border-radius: 6px;
-      font-size: 11px;
-      font-weight: 600;
-    }
-    .btn-wish {
-      background: #f3f4f6;
-      border: 1px solid #d1d5db;
-      padding: 8px 10px;
-      border-radius: 6px;
-      font-size: 12px;
-    }
-    .btn-wish.active { background: #ffe4e6; border-color: #f43f5e; color: #e11d48; }
-    .order-btn {
-      display: block;
-      text-align: center;
-      background: var(--wa);
-      color: #fff;
-      border: none;
-      padding: 8px;
-      border-radius: 6px;
-      font-size: 12px;
-      font-weight: 700;
-      margin-top: 2px;
+  <nav class="nav">
+    <button type="button" class="ni" id="nS"><span>🛍️</span>Shop</button>
+    <button type="button" class="ni" id="nC"><span>🛒</span>Cart</button>
+    <button type="button" class="ni" id="nW"><span>♡</span>Wishlist</button>
+    <button type="button" class="ni" id="nSr"><span>🔍</span>Search</button>
+    <button type="button" class="ni" id="nWa"><span>💬</span>WhatsApp</button>
+  </nav>
+
+  <div class="bd" id="bd"></div>
+
+  <aside class="drw" id="drw" aria-label="Side Menu">
+    <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:10px;border-bottom:1px solid var(--b)">
+      <strong>MR BOUTIQUE</strong>
+      <button type="button" id="xDrw" style="border:none;background:none;font-size:22px">✕</button>
+    </div>
+    <a href="#top" class="dl">Home</a>
+    <a href="#products" class="dl">Featured Collection</a>
+    <button type="button" data-f="kurti">Straight Kurtis</button>
+    <button type="button" data-f="frock">Kalamkari Frocks</button>
+    <button type="button" data-f="festive">Festive Sets</button>
+    <button type="button" id="dSr">Search Products</button>
+    <button type="button" id="dW">Wishlist</button>
+    <button type="button" id="dC">Cart</button>
+    <button type="button" id="dWa" style="background:#16a34a;color:#fff;border:none">Order on WhatsApp</button>
+  </aside>
+
+  <div class="sh" id="sh">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+      <h3 id="st">Cart</h3>
+      <button type="button" id="xSh" style="border:none;background:none;font-size:22px">✕</button>
+    </div>
+    <div id="sb"></div>
+  </div>
+
+  <script>
+    const WA = "919000000000";
+    const P = [
+      { id:1, c:"kurti", t:"Kalamkari Straight Kurti", p:650, i:"https://images.unsplash.com/photo-1583391733956-6c78276477e2?w=500" },
+      { id:2, c:"festive", t:"Festive 3pcs Salwar Set", p:1199, i:"https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?w=500" },
+      { id:3, c:"frock", t:"Printed Kalamkari Frock", p:899, i:"https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=500" },
+      { id:4, c:"combo", t:"Daily Wear Kurti Combo", p:1099, i:"https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=500" }
+    ];
+    const S = { cart:[], wish:[], cat:"all", q:"" };
+    const wa = (m) => window.open(`https://wa.me/${WA}?text=${encodeURIComponent(m)}`, "_blank", "noopener");
+    const grid = document.getElementById("grid");
+    const cc = document.getElementById("cc");
+    const wc = document.getElementById("wc");
+    const bd = document.getElementById("bd");
+    const drw = document.getElementById("drw");
+    const sh = document.getElementById("sh");
+    const st = document.getElementById("st");
+    const sb = document.getElementById("sb");
+
+    function badges() { cc.textContent = S.cart.length; wc.textContent = S.wish.length; }
+
+    function render() {
+      const l = P.filter((x) => (S.cat === "all" || x.c === S.cat) && (!S.q || x.t.toLowerCase().includes(S.q.toLowerCase())));
+      grid.innerHTML = l.length ? l.map((x) => {
+        const w = S.wish.some((y) => y.id === x.id);
+        return `<div class="card"><img src="${x.i}" loading="lazy" /><div class="info"><div class="title">${x.t}</div><div class="price">₹${x.p}</div><div class="act"><button type="button" class="bc" data-a="${x.id}">+ Cart</button><button type="button" class="bw ${w ? "on" : ""}" data-w="${x.id}">♡</button></div><button type="button" class="ob" data-o="${x.id}">Order on WhatsApp</button></div></div>`;
+      }).join("") : '<p style="grid-column:1/-1;text-align:center;color:#6b7280">No items found.</p>';
     }
 
-    .wa-fab {
-      position: fixed;
-      right: 14px;
-      bottom: 74px;
-      width: 52px;
-      height: 52px;
-      border-radius: 50%;
-      background: var(--wa);
-      color: #fff;
-      border: none;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 24px;
-      box-shadow: 0 4px 14px rgba(22,163,74,0.45);
-      z-index: 220;
+    function close() { bd.classList.remove("on"); drw.classList.remove("on"); sh.classList.remove("on"); }
+    function openD() { close(); bd.classList.add("on"); drw.classList.add("on"); }
+    function openS(t, h) { close(); st.textContent = t; sb.innerHTML = h; bd.classList.add("on"); sh.classList.add("on"); }
+
+    function openCart() {
+      if (!S.cart.length) return openS("Cart", '<p style="color:#6b7280">Your cart is empty.</p>');
+      const tot = S.cart.reduce((a, b) => a + b.p, 0);
+      const rows = S.cart.map((x, i) => `<div class="row"><span>${x.t} (₹${x.p})</span><button type="button" data-r="${i}" style="border:none;background:none;color:#dc2626;font-weight:700">Remove</button></div>`).join("");
+      openS(`Cart (${S.cart.length})`, `${rows}<div style="display:flex;justify-content:space-between;font-weight:700;padding:12px 0"><span>Total</span><span>₹${tot}</span></div><button type="button" id="chk" style="width:100%;padding:12px;border:none;border-radius:8px;background:#16a34a;color:#fff;font-weight:700">Order All on WhatsApp</button>`);
     }
 
-    .bottom-nav {
-      position: fixed;
-      left: 0; right: 0; bottom: 0;
-      background: #fff;
-      border-top: 1px solid var(--border);
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      padding: 8px 4px;
-      z-index: 220;
+    function openWish() {
+      if (!S.wish.length) return openS("Wishlist", '<p style="color:#6b7280">No saved items yet.</p>');
+      const rows = S.wish.map((x) => `<div class="row"><span>${x.t} (₹${x.p})</span><button type="button" data-a="${x.id}" style="border:none;background:#111;color:#fff;padding:6px 10px;border-radius:6px">Add</button></div>`).join("");
+      openS(`Wishlist (${S.wish.length})`, rows);
     }
-    .nav-item {
-      background: none;
-      border: none;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 2px;
-      font-size: 11px;
-      color: #374151;
-    }
-    .nav-item span.ico { font-size: 18px; }
 
-    .backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.55);
-      display: none;
-      z-index: 400;
+    function openSr() {
+      openS("Search", `<input class="inp" id="qi" type="search" value="${S.q}" placeholder="Kurti, Frock, Festive..." /><button type="button" id="clr" style="padding:8px 12px;border:1px solid #d1d5db;border-radius:6px;background:#fff">Clear</button>`);
+      const q = document.getElementById("qi");
+      q?.focus();
+      q?.addEventListener("input", () => { S.q = q.value.trim(); render(); });
+      document.getElementById("clr")?.addEventListener("click", () => { S.q = ""; S.cat = "all"; render(); close(); });
     }
-    .backdrop.open { display: block; }
 
-    .drawer {
-      position: fixed;
-      top: 0; left: 0; bottom: 0;
-      width: 80%;
-      max-width: 310px;
-      background: #fff;
-      z-index: 500;
-      transform: translateX(-105%);
-      transition: transform 0.22s ease;
-      padding: 18px 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+    document.getElementById("menuBtn").addEventListener("click", (e) => { e.stopPropagation(); openD(); });
+    document.getElementById("xDrw").addEventListener("click", close);
+    document.getElementById("xSh").addEventListener("click", close);
+    bd.addEventListener("click", close);
+    document.querySelectorAll(".dl").forEach((a) => a.addEventListener("click", close));
+    document.querySelectorAll(".drw [data-f]").forEach((b) => b.addEventListener("click", () => { S.cat = b.dataset.f; render(); close(); document.getElementById("products").scrollIntoView({ behavior:"smooth" }); }));
+    document.getElementById("sHdr").addEventListener("click", openSr);
+    document.getElementById("dSr").addEventListener("click", openSr);
+    document.getElementById("nSr").addEventListener("click", openSr);
+    document.getElementById("wHdr").addEventListener("click", openWish);
+    document.getElementById("dW").addEventListener("click", openWish);
+    document.getElementById("nW").addEventListener("click", openWish);
+    document.getElementById("cHdr").addEventListener("click", openCart);
+    document.getElementById("dC").addEventListener("click", openCart);
+    document.getElementById("nC").addEventListener("click", openCart);
+    document.getElementById("dWa").addEventListener("click", () => wa("Hi, I want to order from MR Boutique."));
+    document.getElementById("fab").addEventListener("click", () => wa("Hi, I want to order from MR Boutique."));
+    document.getElementById("nWa").addEventListener("click", () => wa("Hi, I want to order from MR Boutique."));
+    document.getElementById("shopBtn").addEventListener("click", () => document.getElementById("products").scrollIntoView({ behavior:"smooth" }));
+    document.getElementById("nS").addEventListener("click", () => document.getElementById("products").scrollIntoView({ behavior:"smooth" }));
+    document.querySelectorAll(".cat").forEach((c) => c.addEventListener("click", () => { S.cat = c.dataset.cat; render(); document.getElementById("products").scrollIntoView({ behavior:"smooth" }); }));
+
+    document.addEventListener("click", (e) => {
+      const a = e.target.closest("[data-a]")?.dataset.a;
+      if (a) { const x = P.find((p) => String(p.id) === a); if (x) { S.cart.push(x); badges(); openCart(); } return; }
+      const w = e.target.closest("[data-w]")?.dataset.w;
+      if (w) { const i = S.wish.findIndex((p) => String(p.id) === w); if (i > -1) S.wish.splice(i, 1); else S.wish.push(P.find((p) => String(p.id) === w)); badges(); render(); return; }
+      const o = e.target.closest("[data-o]")?.dataset.o;
+      if (o) { const x = P.find((p) => String(p.id) === o); if (x) wa(`Hi, I want to order: ${x.t} (₹${x.p})`); return; }
+      const r = e.target.closest("[data-r]")?.dataset.r;
+      if (r !== undefined) { S.cart.splice(Number(r), 1); badges(); openCart(); return; }
+      if (e.target.closest("#chk")) { const tot = S.cart.reduce((s, p) => s + p.p, 0); wa("Hi, I want to order:\n" + S.cart.map((p) => `- ${p.t} (₹${p.p})`).join("\n") + `\nTotal: ₹${tot}`); }
+    });
+
+    render();
+    badges();
+  </script>
+</body>
+</html>
